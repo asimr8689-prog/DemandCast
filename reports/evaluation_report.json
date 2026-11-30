@@ -1,0 +1,104 @@
+{
+  "baseline_results": {
+    "naive": {
+      "mae": 13.073809523809524,
+      "rmse": 18.298516723650426,
+      "smape": 28.643172648505416,
+      "mape": 82.23217661011434
+    },
+    "seasonal_naive": {
+      "mae": 9.926190476190476,
+      "rmse": 14.211832762743533,
+      "smape": 22.10183777668754,
+      "mape": 77.12312038405325
+    },
+    "moving_average": {
+      "mae": 10.889455782312925,
+      "rmse": 15.90200646219871,
+      "smape": 22.556805533438318,
+      "mape": 81.89357935227487
+    },
+    "holt_winters": {
+      "mae": 10.787197853866868,
+      "rmse": 15.111308082953265,
+      "smape": 25.54837120633605,
+      "mape": 75.80183059362815
+    }
+  },
+  "holt_winters_implementation_used": {
+    "manual_additive_holt_winters": 15
+  },
+  "ml_results": {
+    "Ridge Regression": {
+      "mae": 7.048374185926628,
+      "rmse": 10.484283010500974,
+      "smape": 15.684960922015833,
+      "mape": 78.2357534534821,
+      "cv_mae": 11.325813454722946,
+      "best_params": {
+        "model__alpha": 5.0
+      }
+    },
+    "Random Forest": {
+      "mae": 7.008178571428571,
+      "rmse": 10.187523694911905,
+      "smape": 15.718554758635921,
+      "mape": 77.0388406163045,
+      "cv_mae": 9.908450316542801,
+      "best_params": {
+        "model__max_depth": null,
+        "model__n_estimators": 300
+      }
+    },
+    "Gradient Boosting": {
+      "mae": 7.0416287263616635,
+      "rmse": 10.367087044709823,
+      "smape": 15.642046515037253,
+      "mape": 79.98422040657131,
+      "cv_mae": 9.423381020386197,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100
+      }
+    }
+  },
+  "overall_best_model": "Gradient Boosting",
+  "metadata": {
+    "selected_model_name": "Gradient Boosting",
+    "is_ml_model": true,
+    "best_ml_model_name": "Gradient Boosting",
+    "feature_columns": [
+      "product_id",
+      "store_id",
+      "dayofweek",
+      "is_weekend",
+      "month",
+      "day",
+      "weekofyear",
+      "dayofyear",
+      "is_holiday",
+      "year_sin",
+      "year_cos",
+      "price",
+      "promo_flag",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_7",
+      "lag_14",
+      "lag_21",
+      "lag_28",
+      "rolling_mean_7",
+      "rolling_std_7",
+      "rolling_mean_14",
+      "rolling_std_14",
+      "rolling_mean_28",
+      "rolling_std_28"
+    ],
+    "test_horizon_days": 56,
+    "n_series": 15,
+    "n_train_rows": 9690,
+    "n_test_rows": 840,
+    "training_seconds": 105.45
+  }
+}
